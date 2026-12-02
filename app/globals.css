@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --border: #e2e8f0;
+  --input: #cbd5e1;
+  --primary: #0f766e;
+  --primary-foreground: #f0fdfa;
+  --accent: #f59e0b;
+  --danger: #b91c1c;
+  --success: #15803d;
+  --warning: #b45309;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: #0b1220;
+  --foreground: #e2e8f0;
+  --card: #121c2e;
+  --card-foreground: #e2e8f0;
+  --muted: #1a2740;
+  --muted-foreground: #94a3b8;
+  --border: #22314d;
+  --input: #334155;
+  --primary: #2dd4bf;
+  --primary-foreground: #042f2e;
+  --accent: #fbbf24;
+  --danger: #f87171;
+  --success: #4ade80;
+  --warning: #fbbf24;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --font-sans: "Inter", "Noto Sans Bengali", "Hind Siliguri", ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", sans-serif;
+  --font-bengali: "Noto Sans Bengali", "Hind Siliguri", "SolaimanLipi", sans-serif;
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+  }
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+}
+
+@layer components {
+  .safe-bottom {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+  .skeleton {
+    @apply animate-pulse rounded-md bg-muted;
+  }
+}
+
+/* Leaflet: keep controls usable on small screens and avoid a white flash. */
+.leaflet-container {
+  font: inherit;
+  background: #e2e8f0;
+  z-index: 0;
+}
+.leaflet-control-attribution {
+  font-size: 10px;
+}
+.vehicle-marker {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: 0 6px 18px rgb(15 23 42 / 0.35);
+  border: 2px solid #fff;
+  transition: transform 0.8s linear;
+}
+.vehicle-marker svg {
+  width: 18px;
+  height: 18px;
+}
+.stop-marker {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #fff;
+  color: #0f172a;
+  border: 2px solid var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+}
+.stop-marker-my {
+  background: var(--accent);
+  border-color: #b45309;
+  color: #1f2937;
+  width: 30px;
+  height: 30px;
+  font-size: 12px;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
